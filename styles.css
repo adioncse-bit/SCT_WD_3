@@ -20,8 +20,6 @@ body {
   isolation: isolate;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 68% 32%, rgba(86, 108, 120, .15), transparent 40%),
-    radial-gradient(ellipse at 4% 92%, rgba(65, 77, 84, .14), transparent 34%),
     linear-gradient(138deg, #171e24 0%, #10151b 48%, #151b20 100%);
   font-family: var(--sans);
   overflow-x: hidden;
@@ -31,8 +29,7 @@ body::before {
   inset: 0;
   z-index: -1;
   background:
-    repeating-linear-gradient(124deg, transparent 0 2px, rgba(255,255,255,.012) 3px, transparent 4px 7px),
-    linear-gradient(110deg, transparent 36%, rgba(255,255,255,.035) 49%, transparent 62%);
+    repeating-linear-gradient(124deg, transparent 0 2px, rgba(255,255,255,.012) 3px, transparent 4px 7px);
   content: "";
   pointer-events: none;
 }
@@ -51,45 +48,47 @@ body::before {
   mask-image: linear-gradient(90deg, #000 0%, transparent 50%, #000 100%);
   pointer-events: none;
 }
-.fluid-field {
+.ambient-geometry {
   position: fixed;
   z-index: 0;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
-.fluid-ribbon {
+.ambient-geometry::before,
+.ambient-geometry::after {
   position: absolute;
-  width: clamp(420px, 67vw, 880px);
+  top: 50%;
+  right: -18%;
+  display: block;
   aspect-ratio: 1;
-  border-radius: 48% 52% 64% 36% / 42% 48% 52% 58%;
-  filter: blur(72px);
-  opacity: .14;
-  will-change: transform, border-radius;
+  border-radius: 50%;
+  content: "";
 }
-.fluid-ribbon-one {
-  top: -43%;
-  left: -22%;
-  background: radial-gradient(ellipse at 48% 52%, rgba(166, 194, 204, .78), rgba(96, 130, 143, .34) 34%, transparent 68%);
-  animation: fluid-drift-one 23s ease-in-out infinite alternate;
+.ambient-geometry::before {
+  width: min(88vw, 900px);
+  transform: translateY(-50%);
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(195, 245, 106, .34) 0deg .12deg,
+    transparent .12deg 4deg,
+    rgba(209, 224, 232, .24) 4deg 4.1deg,
+    transparent 4.1deg 8deg
+  );
+  -webkit-mask-image: radial-gradient(ellipse, transparent 0 48%, #000 48.15% 48.3%, transparent 48.45% 55%, #000 55.15% 55.3%, transparent 55.45% 61%, #000 61.15% 61.3%, transparent 61.45% 67%, #000 67.15% 67.3%, transparent 67.45%);
+  mask-image: radial-gradient(ellipse, transparent 0 48%, #000 48.15% 48.3%, transparent 48.45% 55%, #000 55.15% 55.3%, transparent 55.45% 61%, #000 61.15% 61.3%, transparent 61.45% 67%, #000 67.15% 67.3%, transparent 67.45%);
+  opacity: .36;
+  animation: instrument-rotation 150s linear infinite;
 }
-.fluid-ribbon-two {
-  right: -24%;
-  bottom: -52%;
-  background: radial-gradient(ellipse at 48% 48%, rgba(142, 169, 179, .72), rgba(73, 111, 121, .3) 36%, transparent 69%);
-  animation: fluid-drift-two 29s ease-in-out infinite alternate;
+.ambient-geometry::after {
+  width: min(88vw, 900px);
+  transform: translateY(-50%);
+  background: radial-gradient(ellipse, transparent 0 58%, rgba(209, 224, 232, .14) 58.15% 58.3%, transparent 58.45%);
+}
+@keyframes instrument-rotation {
+  to { rotate: 1turn; }
 }
 .topbar, .main, .footer { position: relative; z-index: 1; }
-@keyframes fluid-drift-one {
-  0% { transform: translate3d(0, 0, 0) rotate(-12deg) scale(.94); border-radius: 48% 52% 64% 36% / 42% 48% 52% 58%; }
-  50% { border-radius: 61% 39% 48% 52% / 54% 39% 61% 46%; }
-  100% { transform: translate3d(15%, 12%, 0) rotate(13deg) scale(1.12); border-radius: 39% 61% 56% 44% / 47% 60% 40% 53%; }
-}
-@keyframes fluid-drift-two {
-  0% { transform: translate3d(0, 0, 0) rotate(10deg) scale(1.05); border-radius: 56% 44% 39% 61% / 48% 58% 42% 52%; }
-  50% { border-radius: 42% 58% 61% 39% / 60% 43% 57% 40%; }
-  100% { transform: translate3d(-12%, -13%, 0) rotate(-14deg) scale(.92); border-radius: 63% 37% 47% 53% / 42% 54% 46% 58%; }
-}
 button { font: inherit; }
 .topbar, .footer {
   width: min(1120px, calc(100% - 64px));
@@ -264,5 +263,5 @@ h1 span { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-  .fluid-ribbon, .core, .orbit { animation: none !important; }
+  .ambient-geometry::before, .core, .orbit { animation: none !important; }
 }
