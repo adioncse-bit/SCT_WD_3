@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10151b" />
+    <meta
+      name="description"
+      content="Test your engineering fundamentals with a mixed-format quiz across core subjects."
+    />
+    <title>The Forge — Engineering Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="texture" aria-hidden="true"></div>
+    <div class="fluid-field" aria-hidden="true">
+      <span class="fluid-ribbon fluid-ribbon-one"></span>
+      <span class="fluid-ribbon fluid-ribbon-two"></span>
+    </div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="The Forge quiz home">
+        <span class="brand-mark">F<span>G</span></span>
+        <span class="brand-name">THE FORGE<span class="brand-sub">ENGINEERING CHALLENGE</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> KNOWLEDGE, UNDER PRESSURE</div>
+    </header>
+
+    <main id="app" class="main">
+      <section id="welcome-screen" class="screen welcome-screen">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>01</span> THE FOUNDATIONS SERIES</div>
+          <h1>Think like<br />an <span>engineer.</span></h1>
+          <p class="hero-description">
+            A quick-fire challenge across the ideas that shape how engineers think.
+            No notes. Just you and the fundamentals.
+          </p>
+          <div class="hero-actions">
+            <button id="start-button" class="button button-primary">
+              Start the challenge <span aria-hidden="true">↗</span>
+            </button>
+            <span class="session-note">12 QUESTIONS <i></i> ~5 MIN</span>
+          </div>
+        </div>
+
+        <aside class="briefing-card">
+          <div class="card-topline"><span>FIELD NOTES</span><span>FG—01</span></div>
+          <div class="orbital-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+            <div class="core"><span>01</span></div>
+            <span class="orbit-label label-top">LEARN</span>
+            <span class="orbit-label label-bottom">APPLY</span>
+          </div>
+          <div class="briefing-details">
+            <div><span class="detail-label">DISCIPLINES</span><span class="detail-value">05 CORE SUBJECTS</span></div>
+            <div><span class="detail-label">QUESTION TYPES</span><span class="detail-value">PICK · SELECT · SOLVE</span></div>
+            <div><span class="detail-label">SCORING</span><span class="detail-value">1 POINT / QUESTION</span></div>
+          </div>
+        </aside>
+        <div class="subject-strip" aria-label="Quiz subjects">
+          <span>01 / MATHEMATICS</span><span>02 / PHYSICS</span><span>03 / CHEMISTRY</span><span>04 / PROGRAMMING</span><span>05 / ELECTRICAL</span>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="screen quiz-screen" hidden>
+        <div class="quiz-heading">
+          <div>
+            <div class="eyebrow"><span id="question-index-label">01 / 12</span> <span id="question-subject">MATHEMATICS</span></div>
+            <h2 id="question-title">Question</h2>
+          </div>
+          <div class="score-chip"><span>LIVE SCORE</span><strong id="live-score">00</strong></div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+          <span id="progress-fill"></span>
+        </div>
+        <div class="question-panel">
+          <div class="question-meta">
+            <span id="question-type" class="type-tag">SINGLE SELECT</span>
+            <span id="question-prompt" class="question-prompt"></span>
+          </div>
+          <div id="answer-area" class="answer-area"></div>
+          <div id="feedback" class="feedback" aria-live="polite" hidden>
+            <span id="feedback-icon" class="feedback-icon"></span>
+            <div><strong id="feedback-title"></strong><p id="feedback-explanation"></p></div>
+          </div>
+          <div class="question-footer">
+            <span class="keyboard-hint">TAKE YOUR TIME. GET IT RIGHT.</span>
+            <button id="submit-button" class="button button-primary" disabled>
+              Check answer <span aria-hidden="true">↗</span>
+            </button>
+            <button id="next-button" class="button button-primary" hidden>
+              Next question <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="quiz-bottom"><span>THE FORGE / ENGINEERING</span><button id="quit-button" class="text-button">Exit challenge</button></div>
+      </section>
+
+      <section id="results-screen" class="screen results-screen" hidden>
+        <div class="eyebrow"><span>CHALLENGE COMPLETE</span> / FINAL REPORT</div>
+        <div class="results-layout">
+          <div class="results-main">
+            <div id="result-kicker" class="result-kicker">YOUR FINAL SCORE</div>
+            <div class="result-score"><span id="final-score">00</span><span class="score-denominator">/ 12</span></div>
+            <h2 id="result-heading">Well thought.</h2>
+            <p id="result-message" class="result-message"></p>
+            <button id="restart-button" class="button button-primary">
+              Run it back <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <aside class="results-card">
+            <div class="card-topline"><span>PERFORMANCE LOG</span><span id="result-percent">00%</span></div>
+            <div id="result-breakdown" class="result-breakdown"></div>
+            <div class="results-footnote">ONE STEP CLOSER TO THE BIG PICTURE.</div>
+          </aside>
+        </div>
+        <div class="review-heading"><span>ANSWER REVIEW</span><span>YOUR WORK, QUESTION BY QUESTION</span></div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </main>
+    <footer class="footer"><span>BUILT ON CURIOSITY.</span><span>BUILT TO THINK BIG <b>✳</b></span></footer>
+  </body>
+</html>
