@@ -19,8 +19,8 @@
     <script src="app.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#app">Skip to quiz content</a>
     <div class="texture" aria-hidden="true"></div>
-    <div class="ambient-geometry" aria-hidden="true"></div>
     <header class="topbar">
       <a class="brand" href="#" aria-label="The Forge quiz home">
         <span class="brand-mark">F<span>G</span></span>
@@ -71,11 +71,11 @@
         <div class="quiz-heading">
           <div>
             <div class="eyebrow"><span id="question-index-label">01 / 12</span> <span id="question-subject">MATHEMATICS</span></div>
-            <h2 id="question-title">Question</h2>
+            <h2 id="question-title" tabindex="-1">Question</h2>
           </div>
           <div class="score-chip"><span>LIVE SCORE</span><strong id="live-score">00</strong></div>
         </div>
-        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" aria-valuetext="Question 1 of 12">
           <span id="progress-fill"></span>
         </div>
         <div class="question-panel">
@@ -107,7 +107,7 @@
           <div class="results-main">
             <div id="result-kicker" class="result-kicker">YOUR FINAL SCORE</div>
             <div class="result-score"><span id="final-score">00</span><span class="score-denominator">/ 12</span></div>
-            <h2 id="result-heading">Well thought.</h2>
+            <h2 id="result-heading" tabindex="-1">Well thought.</h2>
             <p id="result-message" class="result-message"></p>
             <button id="restart-button" class="button button-primary">
               Run it back <span aria-hidden="true">↗</span>

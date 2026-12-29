@@ -133,7 +133,10 @@ function showScreen(name) {
   Object.entries(screens).forEach(([key, screen]) => {
     screen.hidden = key !== name;
   });
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  });
 }
 
 function startQuiz() {
@@ -155,8 +158,10 @@ function renderQuestion() {
   document.querySelector("#question-prompt").textContent = question.prompt;
   document.querySelector("#question-type").textContent =
     question.type === "multiple" ? "MULTIPLE SELECT" : question.type === "fill" ? "FILL IN THE BLANK" : "SINGLE SELECT";
-  document.querySelector(".progress-track").setAttribute("aria-valuenow", String(currentIndex));
-  document.querySelector("#progress-fill").style.width = `${(currentIndex / questions.length) * 100}%`;
+  const progress = document.querySelector(".progress-track");
+  progress.setAttribute("aria-valuenow", String(currentIndex + 1));
+  progress.setAttribute("aria-valuetext", `Question ${currentIndex + 1} of ${questions.length}`);
+  document.querySelector("#progress-fill").style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
   document.querySelector("#live-score").textContent = String(score).padStart(2, "0");
   answerArea.replaceChildren();
   feedback.hidden = true;
@@ -193,6 +198,7 @@ function renderQuestion() {
       answerArea.append(button);
     });
   }
+  document.querySelector("#question-title").focus();
 }
 
 function selectOption(index) {
@@ -235,6 +241,7 @@ function submitAnswer() {
   nextButton.hidden = false;
   nextButton.querySelector("span").textContent = currentIndex === questions.length - 1 ? "↗" : "→";
   nextButton.firstChild.textContent = currentIndex === questions.length - 1 ? "See your results " : "Next question ";
+  nextButton.focus();
 }
 
 function normalize(value) {
@@ -341,10 +348,14 @@ function showResults() {
     item.append(head, title, answer);
     review.append(item);
   });
+  document.querySelector("#result-heading").focus();
 }
 
 document.querySelector("#start-button").addEventListener("click", startQuiz);
 submitButton.addEventListener("click", submitAnswer);
 nextButton.addEventListener("click", nextQuestion);
 document.querySelector("#restart-button").addEventListener("click", startQuiz);
-document.querySelector("#quit-button").addEventListener("click", () => showScreen("welcome"));
+document.querySelector("#quit-button").addEventListener("click", () => {
+  showScreen("welcome");
+  document.querySelector("#start-button").focus();
+});
